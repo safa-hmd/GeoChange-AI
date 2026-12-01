@@ -2,59 +2,44 @@
 
 **Satellite Image Change Detection using Deep Learning**
 
-GeoChange AI is a computer vision project that aims to detect and visualize changes between satellite images captured at different dates.
+GeoChange AI detects and visualizes changes between satellite images captured at different dates, using a Siamese U-Net. The web app is a dark monitoring dashboard: current vs compare panels (km²), a stacked land-cover chart, an interactive change map and a change legend.
 
-The project explores Deep Learning techniques, particularly Convolutional Neural Networks (CNNs) and U-Net, to identify changes such as new buildings, urban expansion, and vegetation modifications.
+## 🎯 Features
 
-## 🎯 Project Objectives
-
-- Compare satellite images of the same geographical area at different dates.
-- Preprocess and analyze satellite imagery.
-- Develop a Deep Learning model for image change detection.
-- Visualize detected changes using change masks.
-- Evaluate model performance using Precision, Recall, F1-score, and IoU.
-- Explore Explainable AI techniques to better understand model predictions.
-
-## 🛠️ Technologies
-
-- Python
-- PyTorch
-- CUDA
-- OpenCV
-- NumPy
-- Pandas
-- Matplotlib
-- Streamlit
-- Jupyter Notebook
+- Upload a *Before* and an *After* satellite image
+- AI change mask (Siamese U-Net) with adjustable threshold
+- Map views: Overlay, Change mask, After, Before
+- Area statistics in km² (set the ground resolution in the sidebar)
+- Indicative land-cover classes (colour-index based, not a trained classifier)
 
 ## 📁 Project Structure
 
 ```text
 GeoChange-AI/
 ├── app/
-│   └── streamlit_app.py
+│   ├── streamlit_app.py        # entry point
+│   ├── services.py             # model loading + cached inference
+│   ├── components/             # sidebar, topbar, panels, charts
+│   ├── views/                  # dashboard, about
+│   └── styles/theme.css
+├── src/                        # model, training, evaluation, analysis
 ├── notebooks/
-│   ├── 01_data_exploration.ipynb
-│   └── 02_model_training.ipynb
-├── src/
-│   ├── preprocessing.py
-│   ├── dataset.py
-│   ├── model.py
-│   ├── train.py
-│   ├── evaluate.py
-│   └── explainability.py
-├── results/
-├── .gitignore
+├── results/best_model.pth      # trained weights (required by the app)
 ├── requirements.txt
 └── README.md
 ```
 
-## 🚧 Project Status
+## 🚀 Run
 
-Currently under development.
+```bash
+pip install -r requirements.txt
+streamlit run app/streamlit_app.py
+```
+
+## 📦 Dataset
+
+The LEVIR-CD dataset is **not included** (too large). To retrain, download it and place it in `dataset/` with `train/ val/ test/` folders, each containing `A/`, `B/` and `label/`. The app itself does not need the dataset, only `results/best_model.pth`.
 
 ## 👩‍💻 Author
 
-**Safa Hamdi**
-
-- GitHub: [safa-hmd](https://github.com/safa-hmd)
+**Safa Hamdi** — [safa-hmd](https://github.com/safa-hmd)

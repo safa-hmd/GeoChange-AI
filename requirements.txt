@@ -2,9 +2,14 @@
 numpy==2.5.5
 pandas==3.1.1
 matplotlib==3.11.2
+plotly
 
 # Image processing
 opencv-python==5.1.0
+pillow
+
+# Deep learning
+torch
 
 # Jupyter
 jupyter
@@ -12,4 +17,3 @@ notebook
 
 # Web application
 streamlit
-
